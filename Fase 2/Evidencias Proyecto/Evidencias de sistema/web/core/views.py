@@ -12,13 +12,13 @@ from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
-from django.core.validators import validate_email
+from django.core.validators import validate_email #valida correo bien escrito
 from django.utils import timezone
 from django.contrib import messages 
 from .models import Vehiculo, Usuario, Compania, Mantencion, TipoMantencion, Insumo, MantencionInsu
 import json
 from django.utils.safestring import mark_safe
-from django_ratelimit.decorators import ratelimit
+from django_ratelimit.decorators import ratelimit #intentos limitados del login
 from .permissions import gestiona_flota
 from .validaciones import normalizar_patente, validar_anio, parse_fecha, parse_monto, parse_cantidad
 from .reportes import respuesta_pdf_vehiculo
