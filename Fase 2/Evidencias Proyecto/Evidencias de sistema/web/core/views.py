@@ -507,7 +507,7 @@ def vehiculos(request):
             anio_raw = request.POST.get('anio', '').strip()
             km_raw = request.POST.get('kilometraje', '').strip()
             compania_id = request.POST.get('compania')
-            proxima_raw = request.POST.get('proxima_mantencion', '').strip()
+            #proxima_raw = request.POST.get('proxima_mantencion', '').strip()
 
             compania_obj = Compania.objects.filter(pk=compania_id).first() if compania_id else None
             if not compania_obj:
@@ -522,9 +522,7 @@ def vehiculos(request):
             if error:
                 errores.append(error)
             anio, error = validar_anio(anio_raw)
-            if error:
-                errores.append(error)
-            proxima, error = parse_fecha(proxima_raw)
+            
             if error:
                 errores.append(error)
             try:
@@ -553,7 +551,7 @@ def vehiculos(request):
                 vehiculo_obj.anio = anio
                 vehiculo_obj.kilometraje = kilometraje
                 vehiculo_obj.id_compania = compania_obj
-                vehiculo_obj.proxima_mantencion = proxima
+                #vehiculo_obj.proxima_mantencion = proxima
                 if not edit_id:
                     vehiculo_obj.estado = 'operativo'
                 try:

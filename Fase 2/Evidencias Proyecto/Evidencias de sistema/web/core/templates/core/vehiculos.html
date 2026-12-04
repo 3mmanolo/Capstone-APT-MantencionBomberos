@@ -129,8 +129,8 @@
           <div><label>Kilometraje</label><input type="text" name="kilometraje" id="f-km" min="0" placeholder="Ej: 0"></div>
         </div>
 
-        <label>Próxima mantención programada</label>
-        <input type="date" name="proxima_mantencion" id="f-next" style="margin-bottom:20px;">
+        <!--<label>Próxima mantención programada</label>
+        <input type="date" name="proxima_mantencion" id="f-next" style="margin-bottom:20px;">-->
 
         <div style="display:flex; gap:10px;">
           <button class="btn-secondary" type="button" id="btn-cancelar">Cancelar</button>
@@ -197,7 +197,7 @@
       document.getElementById('f-tipo').value = v.tipo_v;
       document.getElementById('f-anio').value = v.anio;
       document.getElementById('f-km').value = v.kilometraje;
-      document.getElementById('f-next').value = v.proxima_mantencion;
+      //document.getElementById('f-next').value = v.proxima_mantencion;
     } else {
       formTitle.textContent = 'Agregar vehículo';
       document.getElementById('edit-id').value = '';
@@ -207,7 +207,7 @@
       document.getElementById('f-tipo').selectedIndex = 0;
       document.getElementById('f-anio').value = '';
       document.getElementById('f-km').value = '';
-      document.getElementById('f-next').value = '';
+      //document.getElementById('f-next').value = '';//
     }
     formCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
