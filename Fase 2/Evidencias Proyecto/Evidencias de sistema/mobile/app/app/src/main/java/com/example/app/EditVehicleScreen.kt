@@ -39,7 +39,6 @@ fun EditVehicleScreen(
     var patente by remember { mutableStateOf(vehicle.patente) }
     var anio by remember { mutableStateOf(vehicle.anio) }
     var kilometraje by remember { mutableStateOf(if (vehicle.kilometraje % 1.0 == 0.0) vehicle.kilometraje.toLong().toString() else vehicle.kilometraje.toString()) }
-    var proximaMantencion by remember { mutableStateOf(vehicle.proximaMantencion) }
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
     var guardando by remember { mutableStateOf(false) }
@@ -213,35 +212,6 @@ fun EditVehicleScreen(
                 )
             }
 
-            // Próxima mantención
-            Column {
-                Text(text = "Próxima mantención programada", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp)
-                Spacer(modifier = Modifier.height(8.dp))
-                OutlinedTextField(
-                    value = proximaMantencion,
-                    onValueChange = { proximaMantencion = it },
-                    placeholder = { Text("dd-mm-aaaa", color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)) },
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp),
-                    trailingIcon = { 
-                        Icon(
-                            painter = painterResource(id = R.drawable.ic_menu_my_calendar),
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(20.dp)
-                        ) 
-                    },
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedTextColor = MaterialTheme.colorScheme.onSurface,
-                        unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
-                        focusedContainerColor = MaterialTheme.colorScheme.surface,
-                        unfocusedContainerColor = MaterialTheme.colorScheme.surface,
-                        focusedBorderColor = BomberosRed.copy(alpha = 0.5f),
-                        unfocusedBorderColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.1f)
-                    )
-                )
-            }
-
             Spacer(modifier = Modifier.height(8.dp))
 
             // Botones
@@ -278,7 +248,7 @@ fun EditVehicleScreen(
                                         anio = anio,
                                         kilometraje = km,
                                         companiaId = idCompania(companiasApi, selectedCompania),
-                                        proximaMantencion = proximaMantencion.ifBlank { null }
+                                        proximaMantencion = null
                                     )
                                 )
                                 guardando = false
