@@ -377,23 +377,48 @@ fun MainDashboardContent(onVehicleClick: (Vehiculo) -> Unit) {
         try {
             val response = RetrofitClient.apiService.getDashboard()
             if (response.isSuccessful && response.body()?.success == true) {
-                val stats = response.body()!!.stats
-                totalCount = stats.totales.toString()
-                operativosCount = stats.operativos.toString()
-                porVencerCount = stats.porVencer.toString()
-                vencidosCount = stats.vencidos.toString()
+                val mappedList = response.body()!!.flota.map { dto ->
+                    val rawText = dto.estadoText.lowercase()
+                    val (text, color, detalle) = when {
+                        rawText.contains("vencido") || rawText.contains("mantención vencida") -> 
+                            Triple("Mantención Vencida", StatusRed, dto.estadoDetalle)
+                        rawText == "en mantencion" || rawText == "en mantención" -> 
+                            Triple("En Mantención", Color(0xFF0288D1), dto.estadoDetalle)
+                        else -> 
+                            Triple("Operativo", StatusGreen, "En servicio")
+                    }
 
-                flotaList = response.body()!!.flota.map { dto ->
                     Vehiculo(
                         id = dto.id,
                         realId = dto.realId,
                         nombre = dto.nombre,
                         patente = dto.patente,
                         compania = dto.compania,
-                        estadoText = dto.estadoText,
-                        estadoDetalle = dto.estadoDetalle,
-                        estadoColor = parseHexColor(dto.colorHex)
+                        estadoText = text,
+                        estadoDetalle = detalle,
+                        estadoColor = color
                     )
+                }
+                flotaList = mappedList
+                totalCount = mappedList.size.toString()
+                operativosCount = mappedList.count { it.estadoText == "Operativo" }.toString()
+                porVencerCount = mappedList.count { it.estadoText == "En Mantención" }.toString()
+                vencidosCount = mappedList.count { it.estadoText == "Mantención Vencida" }.toString()
+
+                // Generar notificaciones locales automáticas en el celular si hay vehículos en mantención o vencidos
+                mappedList.forEachIndexed { index, vehiculo ->
+                    if (vehiculo.estadoText == "Mantención Vencida" || vehiculo.estadoText == "En Mantención") {
+                        val key = "alert_${vehiculo.patente}_${vehiculo.estadoText}"
+                        if (!NotificationSessionTracker.shownKeys.contains(key)) {
+                            NotificationSessionTracker.shownKeys.add(key)
+                            NotificationHelper.showNotification(
+                                context = context,
+                                id = 6000 + index,
+                                title = "Alerta Vehicular: ${vehiculo.nombre}",
+                                message = "Patente ${vehiculo.patente} (${vehiculo.compania}): ${vehiculo.estadoText} - ${vehiculo.estadoDetalle}"
+                            )
+                        }
+                    }
                 }
             }
 
